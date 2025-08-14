@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포즈 매칭 게임</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>포즈 매칭 게임</h1>
+        
+        <div class="game-area">
+            <div class="left-panel">
+                <h3>목표 포즈</h3>
+                <div class="target-pose">
+                    <img id="targetImage" src="images/1.jpg" alt="목표 포즈">
+                </div>
+                <div class="pose-info">
+                    <p>현재 단계: <span id="currentStage">1</span> / <span id="totalStages">4</span></p>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <h3>웹캠 화면</h3>
+                <div class="webcam-container">
+                    <video id="webcam" autoplay muted></video>
+                    <canvas id="poseCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-section">
+            <h3>일치도</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progressPercent">0%</span>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="startBtn">게임 시작</button>
+            <button id="resetBtn">다시 시작</button>
+        </div>
+        
+        <div class="results" id="results" style="display: none;">
+            <h2>게임 완료!</h2>
+            <p>총 소요 시간: <span id="totalTime">0</span>초</p>
+            <p>평균 일치도: <span id="averageAccuracy">0</span>%</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html> 
